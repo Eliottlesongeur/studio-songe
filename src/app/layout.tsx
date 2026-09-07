@@ -3,6 +3,8 @@ import { site } from "@/content/site";
 import { Navbar } from "@/sections/Navbar/Navbar";
 import { Footer } from "@/sections/Footer/Footer";
 import { ContactModalProvider } from "@/components/ContactModal/ContactModalProvider";
+import { PageThread } from "@/components/PageThread/PageThread";
+import pageThread from "@/components/PageThread/PageThread.module.css";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {
@@ -36,8 +38,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ContactModalProvider>
           <Navbar />
-          {children}
-          <Footer />
+          <div id="page-flow" className={pageThread.pageFlow}>
+            <PageThread />
+            {children}
+            <Footer />
+          </div>
         </ContactModalProvider>
       </body>
     </html>

@@ -1,2 +1,3 @@
-/* (Ancien conteneur .topDecor supprimé : le décor Hero est désormais
-   ancré dans la section Hero elle-même. Fichier laissé vide exprès.) */
+/* (Le fil conducteur vertical vit désormais dans le composant PageThread,
+   monté au niveau du layout pour couvrir main + footer. Fichier laissé vide
+   exprès.) */

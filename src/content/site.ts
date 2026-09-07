@@ -51,7 +51,7 @@ export const site: Site = {
 
   nav: [
     { label: "Approche", href: "/#approche" },
-    { label: "Réalisation", href: "/#realisations" },
+    { label: "Réalisations", href: "/#realisations" },
     { label: "A Propos", href: "/#a-propos" },
   ],
 
@@ -59,6 +59,7 @@ export const site: Site = {
 
   contact: {
     email: "e.lesongeur@studiosonge.fr",
+    telephone: "+33 6 87 90 36 53",
     adresse: "20 B rue René Kieffer",
     codePostal: "35800",
     ville: "Dinard",

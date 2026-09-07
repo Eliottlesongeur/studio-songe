@@ -28,7 +28,7 @@
 /* Padding propre (bat le `spacing-lg` du composant Section : `.section[id]`
    = spécificité 0-2-0, non réductible par le minifieur). */
 .section[id] {
-  padding-block: clamp(80px, 10vw, 140px);
+  padding-block: clamp(40px, 5vw, 72px);
   padding-inline: 24px;
 }
 
@@ -97,6 +97,43 @@
   margin-top: var(--ss-space-7);
 }
 
+/* Paire de boutons (pages cas clients) : côte à côte, largeurs strictement
+   égales (calées sur le bouton le plus large), jamais empilées. La grille à
+   colonnes 1fr égalise les largeurs ; `align-items: stretch` (défaut grille)
+   égalise les hauteurs. */
+.actionsPair {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  /* Étire les deux boutons à la même hauteur (bat le `align-items: center`
+     hérité de `.actions`). */
+  align-items: stretch;
+  width: max-content;
+  /* Bornée à la ZONE INTÉRIEURE du motif (largeur motif − 2 gouttières) : la
+     rangée peut déborder le `.content` (borné en lecture) pour tenir sur une
+     ligne, mais jamais chevaucher l'arche verte. */
+  max-width: min(92vw, calc(var(--motif-w) - 2 * var(--gutter)));
+}
+
+.actionsPair > * {
+  width: 100%;
+  min-width: 0;
+  /* Marges (padding) gauche/droite réduites de 20 % (32px → 25.6px). */
+  padding-inline: calc(var(--ss-space-6) * 0.8);
+  /* Autorise le retour à la ligne sur écran étroit plutôt que de déborder
+     (les deux boutons restent de taille identique via l'étirement de la grille). */
+  white-space: normal;
+}
+
+/* CTA à deux boutons (pages cas clients) : le motif est élargi et sa gouttière
+   resserrée pour ENCADRER la rangée de boutons (plus large que le contenu de
+   lecture) sans que l'arche verte ne la chevauche. Scopé à `.sectionWide` →
+   la landing (un seul bouton) garde ses proportions d'origine. */
+.sectionWide {
+  --motif-w: min(94vw, 980px);
+  --gutter: clamp(2rem, 5vw, 5rem);
+}
+
 /* ---------- Mobile (< 768px) : contenu verticalisé + motif portrait ----------
    Sous 768px, on resserre --content-max → le titre tombe en ~3 lignes
    (contenu portrait), on masque le motif paysage et on active le motif
@@ -136,5 +173,20 @@
 
   .actions {
     margin-top: var(--ss-space-5);
+  }
+
+  /* Pages cas clients : sur mobile, les deux boutons s'empilent en vertical
+     (plutôt que côte à côte), pleine largeur et de taille identique. */
+  .actionsPair {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  /* Empilés : une seule ligne chacun → hauteurs identiques. */
+  .actionsPair > * {
+    white-space: nowrap;
   }
 }

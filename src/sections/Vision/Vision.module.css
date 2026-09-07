@@ -1,8 +1,9 @@
 /* =============================================================
-   Vision — accordéon d'images horizontal. Design externe porté sans
-   Tailwind ni react-icons : classes utilitaires → CSS Module, icônes →
-   badge numéroté. Fond sombre, texte ivoire. Les parties dynamiques
-   (flex-grow, opacité, background-size) restent en inline (JSX).
+   Vision — à gauche titre + manifeste en stances révélé mot par mot
+   au scroll (effet inspiré de webdiiv.com) ; à droite une photo
+   PLEINE HAUTEUR collée au bord droit, avec une grande arche en haut
+   à gauche (border-radius, sans SVG ni clip-path). Fond terracotta.
+   Mobile-first.
    ============================================================= */
 
 .section {
@@ -13,19 +14,21 @@
   overflow: hidden;
 }
 
+/* Le rythme vertical est porté par la colonne texte (pour que la photo
+   puisse occuper toute la hauteur de la section). */
 .section[id] {
-  padding-block: clamp(3rem, 7vw, 6rem);
+  padding-block: 0;
 }
 
-/* ---------- En-tête ---------- */
-.header {
-  max-width: 44rem;
-  margin: 0 auto var(--ss-space-8);
-  text-align: center;
+/* ---------- Colonne texte ---------- */
+.textCol {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3rem, 8vw, 5rem);
 }
 
 .title {
-  margin-bottom: var(--ss-space-4);
+  margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
   text-wrap: balance;
 }
 
@@ -37,202 +40,107 @@
   font-weight: var(--ss-font-weight-bold);
 }
 
-.subtitle {
-  opacity: 0.85;
-}
-
-/* ---------- Accordéon ---------- */
-.options {
-  display: flex;
-  width: min(100%, 900px);
-  height: 400px;
-  margin: 0 auto;
-  padding-inline: 24px;
-  gap: 8px;
-  align-items: stretch;
-}
-
-.option {
-  position: relative;
+/* Stances manifestes (révélées au scroll). */
+.stances {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-width: 56px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--ss-radius-lg);
-  background-color: #18181b;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  cursor: pointer;
-  will-change: flex-grow, background-size;
-  transition:
-    flex 0.7s ease,
-    box-shadow 0.7s ease,
-    background-size 0.7s ease,
-    border-color 0.4s ease,
-    opacity 0.6s ease,
-    transform 0.6s ease;
+  gap: clamp(1rem, 2.6vw, 1.75rem);
+  /* Longueur de ligne de lecture confortable, indépendamment de la largeur
+     élargie de la colonne (qui sert au titre). */
+  max-width: 34rem;
 }
 
-.option.active {
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+.stance {
+  margin: 0;
+  color: var(--ss-color-bg); /* ivoire — rappel du fond de la section suivante */
+  font-family: var(--ss-font-body);
+  font-weight: var(--ss-font-weight-light);
+  font-size: var(--ss-size-body); /* identique au corps de texte du site (16px) */
+  line-height: var(--ss-leading-normal);
+  text-wrap: balance;
 }
 
-.option:focus-visible {
-  outline: 2px solid var(--ss-palette-ivoire);
-  outline-offset: 2px;
-}
-
-/* Voile bas pour lisibilité du label (renforcé quand actif). Dégradé
-   multi-arrêts adouci : transparent en haut → très foncé en bas, courbe
-   progressive pour s'incruster dans la photo sans ligne de rupture. */
-.shade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 68%;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.82) 18%,
-    rgba(0, 0, 0, 0.6) 42%,
-    rgba(0, 0, 0, 0.32) 66%,
-    rgba(0, 0, 0, 0.12) 84%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  opacity: 0.7;
-  transition: opacity 0.7s ease;
-}
-
-.option.active .shade {
-  opacity: 1;
-}
-
-/* ---------- Label (badge + texte révélé) ---------- */
-.label {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  /* padding-gauche = 16 (marge) + 60 (dot) + 12 (gouttière) : libère la place
-     du dot absolu ancré en bas-gauche. */
-  padding: 0 16px 20px 88px;
-}
-
-/* Marqueur (dot sauge + numéro) ancré en absolu en bas-gauche de la carte :
-   position identique quel que soit l'état (rangé / sélectionné), hors flux du
-   texte. Le dot et le numéro se superposent, centrés. */
-.badge {
-  position: absolute;
-  left: 16px;
-  bottom: 20px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-}
-
-/* Numéro superposé au dot, dans la typo des titres (Garet). */
-.badgeNum {
-  grid-area: 1 / 1;
-  z-index: 1;
-  font-family: var(--ss-font-title);
+.bold {
   font-weight: var(--ss-font-weight-bold);
-  font-size: 0.85rem;
-  line-height: 1;
-  color: var(--ss-palette-ivoire);
-  pointer-events: none;
 }
 
-.badge :global(span[role="presentation"]) {
-  grid-area: 1 / 1;
+/* Transition douce pour lisser les paliers d'opacité entre deux frames. */
+.stance span,
+.caption span {
+  transition: opacity 0.15s linear;
 }
 
-/* Contour ivoire autour du dot (stroke sur le cercle SVG du Bullet).
-   viewBox 12 → 60px : 1 unité ≈ 5px, donc stroke-width 0.2 ≈ 1px. */
-.badge :global(circle) {
-  stroke: var(--ss-palette-ivoire);
-  stroke-width: 0.2;
-}
-
-.info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.eyebrow,
-.main,
-.sub {
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
-}
-
-/* Label « Usage » — surtitre discret en capitales. */
-.eyebrow {
+/* Phrase de synthèse : petit texte en capitales, filet vertical à gauche. */
+.caption {
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+  padding-left: var(--ss-space-5);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.45);
+  max-width: 34rem;
   font-family: var(--ss-font-title);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: var(--ss-tracking-caps-sm);
-  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.75);
 }
 
-/* Titre de la carte (heading) — phrase, peut passer sur plusieurs lignes. */
-.main {
-  margin-top: 4px;
-  font-family: var(--ss-font-title);
-  font-weight: 700;
-  font-size: 1.15rem;
-  line-height: 1.22;
-  text-wrap: balance;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Sous-texte (description). */
-.sub {
-  margin-top: 6px;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.8);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ---------- Mobile (< 768px) : accordéon vertical ---------- */
+/* ---------- Mobile (< 768px) : titre + corps de texte centrés ---------- */
 @media (max-width: 767.98px) {
-  .options {
-    flex-direction: column;
-    width: min(100%, 560px);
+  /* `.textCol .title` (0-2-0) bat le `align-left` du Heading (0-1-0). */
+  .textCol .title {
+    text-align: center;
+  }
+  .stances {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+/* ---------- Photo (arche) ----------
+   Mobile : pleine largeur sous le texte, sommet cintré symétrique. */
+.media {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 500px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ss-color-surface);
+  border-top-left-radius: 50% 18%;
+  border-top-right-radius: 50% 18%;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* =============================================================
+   Bureau (≥ 768px) — photo pleine hauteur collée au bord droit,
+   grande arche asymétrique en haut à gauche.
+   ============================================================= */
+@media (min-width: 768px) {
+  .section {
+    min-height: clamp(620px, 82vh, 880px);
+  }
+
+  .textCol {
+    /* Assez large pour que le titre gras tienne sur 2 lignes, mais borné au vw
+       pour ne jamais passer sous la photo (35 % à droite). */
+    max-width: min(44rem, 60vw);
+    padding-block: clamp(4rem, 9vw, 7rem);
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
     height: auto;
-  }
-
-  .option {
-    min-height: 68px;
-    /* On force un cadrage `cover` : le background-size inline (auto 100/120%)
-       est prévu pour l'horizontal. */
-    background-size: cover !important;
-    transition:
-      min-height 0.6s ease,
-      box-shadow 0.7s ease,
-      border-color 0.4s ease,
-      opacity 0.6s ease,
-      transform 0.6s ease;
-  }
-
-  .option.active {
-    min-height: 320px;
+    width: 35.2%; /* 44% − 20% ; reste collée au bord droit (right: 0). */
+    margin: 0;
+    /* Grande arche en haut à gauche uniquement ; bas et droite à ras bord. */
+    border-radius: 0;
+    border-top-left-radius: 60% 42%;
   }
 }

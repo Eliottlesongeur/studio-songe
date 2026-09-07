@@ -67,7 +67,7 @@ export const projets: Projet[] = [
     categorie: "Résidentiel",
     resume: "", // sous-titre retiré pour ce projet (rendu conditionnel)
     apercu: [
-      "Pour cette maison des années 1930, le Studio Songe a accompagné la création d'une véranda. L'objectif était de préserver le charme de l'existant tout en offrant un nouvel espace à vivre.",
+      "Pour cette maison des années 1930, Studio Songe a accompagné la création d'une véranda. L'objectif était de préserver le charme de l'existant tout en offrant un nouvel espace à vivre.",
       "Un soubassement habillé de pierres a été conçu afin d'intégrer l'ouvrage au style anglo-normand de la maison tout en faisant un clin d'œil britannique, cher aux propriétaires.",
     ],
     detail: [
@@ -174,12 +174,12 @@ export const projets: Projet[] = [
     temoignage: {
       citation:
         "Studio Songe a su trouver des solutions auxquelles nous n'aurions jamais pensé. Nous avions un petit appartement dont il fallait repenser chaque espace. Aujourd'hui, il est pratique et nous nous y sentons bien.",
-      auteur: "Nom du client", // TODO Eliott — nom du client Dinard (non fourni)
+      auteur: "Laëtitia.C",
       role: "Propriétaires",
     },
     couverture: {
-      src: "/projets/realisation-dinard/realisation-renovation-appartement-dinard-salon.jpg",
-      alt: "Salon d'un appartement rénové à Dinard, en bord de mer, par Studio Songe",
+      src: "/projets/realisation-dinard/entree-appartement-dinard.jpg",
+      alt: "Entrée d'un appartement rénové à Dinard, en bord de mer, par Studio Songe",
     },
     galerie: [
       {
@@ -187,12 +187,16 @@ export const projets: Projet[] = [
         alt: "Pièce de vie de l'appartement rénové à Dinard par Studio Songe",
       },
       {
-        src: "/projets/realisation-dinard/realisation-renovation-appartement-dinard-salle-de-bain.jpg",
-        alt: "Salle de bain de l'appartement rénové à Dinard par Studio Songe",
+        src: "/projets/realisation-dinard/cuisine-appartement-dinard.jpg",
+        alt: "Cuisine de l'appartement rénové à Dinard par Studio Songe",
       },
       {
-        src: "/projets/realisation-dinard/realisation-renovation-appartement-dinard-salon-2.jpg",
-        alt: "Coin salon de l'appartement rénové à Dinard par Studio Songe",
+        src: "/projets/realisation-dinard/realisation-renovation-appartement-dinard-salon.jpg",
+        alt: "Salon de l'appartement rénové à Dinard par Studio Songe",
+      },
+      {
+        src: "/projets/realisation-dinard/realisation-renovation-appartement-dinard-salle-de-bain.jpg",
+        alt: "Salle de bain de l'appartement rénové à Dinard par Studio Songe",
       },
     ],
     blocs: [
@@ -220,8 +224,8 @@ export const projets: Projet[] = [
     temoignage: {
       // Citation client conservée verbatim ; « hésitons » possiblement « hésitions » (à trancher Eliott).
       citation:
-        "Nous avons été accompagnés par Studio Songe dès l'achat de cette ancienne verrière. Là où nous hésitons encore, ils ont su voir le potentiel du lieu et nous ont aidé à nous projeter.",
-      auteur: "Nom du client", // TODO Eliott — nom du client Verrière (non fourni)
+        "Nous avons été accompagnés par Studio Songe pour la réhabilitation de cette ancienne verrière. Là où nous hésitons encore, ils ont su voir le potentiel du lieu et nous ont aidé à nous projeter.",
+      auteur: "Johan.L",
       role: "Propriétaires",
     },
     couverture: {
@@ -234,12 +238,16 @@ export const projets: Projet[] = [
         alt: "Espace de travail aménagé dans l'ancienne verrière par Studio Songe",
       },
       {
-        src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-verriere-1.jpg",
-        alt: "Mobilier sur mesure de la verrière réhabilitée en bureaux par Studio Songe",
+        src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-bureaux.jpg",
+        alt: "Ancienne verrière réhabilitée en bureaux par Studio Songe",
       },
       {
         src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-verriere-2.jpg",
         alt: "Détail des finitions de la verrière réhabilitée en bureaux par Studio Songe",
+      },
+      {
+        src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-verriere-1.jpg",
+        alt: "Mobilier sur mesure de la verrière réhabilitée en bureaux par Studio Songe",
       },
     ],
     blocs: [

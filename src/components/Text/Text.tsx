@@ -10,7 +10,7 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   variant?: TextVariant;
   /** Balise HTML rendue. `p` par défaut, `span` conseillé en ligne. */
   as?: "p" | "span" | "div" | "label" | "figcaption" | "li";
-  weight?: "light" | "medium";
+  weight?: "light" | "regular" | "medium";
   tone?: TextTone;
   align?: "left" | "center" | "right";
 }

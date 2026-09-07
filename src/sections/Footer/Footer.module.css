@@ -6,7 +6,9 @@
 
 .footer {
   background: var(--ss-color-bg);
-  padding-block: var(--ss-space-9);
+  /* Haut resserré (jonction avec ContactCTA) ; bas conservé (fin de page). */
+  padding-top: var(--ss-space-7);
+  padding-bottom: var(--ss-space-9);
 }
 
 .inner {
@@ -43,6 +45,18 @@
   display: flex;
   align-items: center;
   gap: var(--ss-space-4);
+}
+
+.phone {
+  color: var(--ss-color-text);
+  font-family: var(--ss-font-body);
+  font-size: var(--ss-size-body-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--ss-duration-fast) var(--ss-ease);
+}
+.phone:hover {
+  color: var(--ss-color-accent);
 }
 
 .social {

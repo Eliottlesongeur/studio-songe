@@ -78,7 +78,7 @@ export default async function ProjetPage({ params }: Params) {
               )}
             </Heading>
             {projet.resume && (
-              <Text variant="body-lg" tone="muted" align="center" className={styles.intro}>
+              <Text variant="body-lg" weight="regular" tone="muted" align="center" className={styles.intro}>
                 {projet.resume}
               </Text>
             )}
@@ -121,38 +121,42 @@ export default async function ProjetPage({ params }: Params) {
       </Section>
 
       {/* ---------- Détail : images + texte (Layout432) ---------- */}
-      <Section spacing="lg">
+      <Section spacing="lg" className={styles.detailSection}>
         <Container>
-          <div className={styles.detail}>
-            <figure className={`${styles.detailMain} ${styles.frame}`}>
+          {/* Bento : 3 photos paysage (galerie) + 1 portrait. La case portrait
+              (bentoTall) prend `galerie[3]` si fournie, sinon la couverture. */}
+          <div className={styles.bento}>
+            <figure className={`${styles.bentoCell} ${styles.bentoWide}`}>
               <Visual
                 image={projet.galerie?.[0] ?? projet.couverture}
-                sizes="(max-width: 767px) 100vw, 50vw"
+                sizes="(max-width: 767px) 100vw, 60vw"
               />
             </figure>
-            <div className={styles.detailAside}>
-              <div className={styles.detailImages}>
-                <figure className={`${styles.detailSmall} ${styles.frame}`}>
-                  <Visual
-                    image={projet.galerie?.[1] ?? { src: "", alt: "Détail du projet" }}
-                    sizes="25vw"
-                  />
-                </figure>
-                <figure className={`${styles.detailSmall} ${styles.frame}`}>
-                  <Visual
-                    image={projet.galerie?.[2] ?? { src: "", alt: "Détail du projet" }}
-                    sizes="25vw"
-                  />
-                </figure>
-              </div>
-              <div className={styles.detailText}>
-                {(projet.detail ?? [LOREM]).map((paragraphe, i) => (
-                  <Text key={i} tone="muted">
-                    {paragraphe}
-                  </Text>
-                ))}
-              </div>
-            </div>
+            <figure className={`${styles.bentoCell} ${styles.bentoTall}`}>
+              <Visual
+                image={projet.galerie?.[3] ?? projet.couverture}
+                sizes="(max-width: 767px) 100vw, 32vw"
+              />
+            </figure>
+            <figure className={styles.bentoCell}>
+              <Visual
+                image={projet.galerie?.[1] ?? projet.couverture}
+                sizes="(max-width: 767px) 100vw, 30vw"
+              />
+            </figure>
+            <figure className={styles.bentoCell}>
+              <Visual
+                image={projet.galerie?.[2] ?? projet.couverture}
+                sizes="(max-width: 767px) 100vw, 30vw"
+              />
+            </figure>
+          </div>
+          <div className={styles.detailText}>
+            {(projet.detail ?? [LOREM]).map((paragraphe, i) => (
+              <Text key={i} tone="muted">
+                {paragraphe}
+              </Text>
+            ))}
           </div>
         </Container>
       </Section>
@@ -177,7 +181,7 @@ export default async function ProjetPage({ params }: Params) {
       </Section>
 
       {/* ---------- CTA final : réutilise le CTA de la landing (motif signature) ---------- */}
-      <ContactCta />
+      <ContactCta homeLink />
     </main>
   );
 }

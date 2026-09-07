@@ -1,0 +1,38 @@
+/* Fil conducteur vertical (sauge) — de la section Approche jusqu'au bas du
+   footer, sur la home. Même couleur que le tracé signature du Hero
+   (`--ss-color-line`, sans opacité). Purement décoratif. */
+
+.pageFlow {
+  position: relative;
+}
+
+.threadLine {
+  position: absolute;
+  /* Aligné dans la gouttière gauche du conteneur (jamais sur le texte). */
+  left: calc(max(0px, (100% - var(--ss-container)) / 2) + var(--ss-gutter) * 0.4);
+  width: 1.5px;
+  background: var(--ss-color-line);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Points de terminaison (haut / bas du fil). */
+.threadLine::before,
+.threadLine::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--ss-radius-pill);
+  background: var(--ss-color-line);
+  transform: translateX(-50%);
+}
+
+.threadLine::before {
+  top: 0;
+}
+
+.threadLine::after {
+  bottom: 0;
+}

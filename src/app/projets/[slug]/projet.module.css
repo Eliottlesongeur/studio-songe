@@ -51,6 +51,14 @@
 
 .apercuSection[class] {
   padding-top: 0;
+  /* Rapproche l'Aperçu (section 2) du Détail (section 3) : padding-bas réduit. */
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Détail (section 3) : padding-haut réduit pour resserrer la jonction avec
+   l'Aperçu. `[class]` = 0-2-0 pour battre le `.spacing-lg` du composant Section. */
+.detailSection[class] {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .headerInner {
@@ -107,6 +115,52 @@
 
 .cover .media {
   aspect-ratio: 16 / 9;
+}
+
+/* ---------- Détail : bento (3 paysage + 1 portrait) + texte descriptif ----------
+   Mobile-first : les 4 photos empilées (paysage 16/9, portrait 3/4). */
+.bento {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-space-3);
+  margin-bottom: var(--ss-space-9);
+}
+
+.bentoCell {
+  margin: 0;
+}
+
+.bentoCell .media {
+  aspect-ratio: 16 / 9;
+}
+
+.bentoTall .media {
+  aspect-ratio: 3 / 4;
+}
+
+/* Bureau (≥ 768px) : grille bento — grand paysage en haut-gauche, portrait
+   à droite sur 2 rangées, 2 paysages en bas-gauche. */
+@media (min-width: 768px) {
+  .bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.9fr;
+    grid-template-rows: clamp(170px, 21vw, 260px) clamp(170px, 21vw, 260px);
+  }
+
+  .bentoCell .media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .bentoWide {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .bentoTall {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
 }
 
 .apercu {
@@ -180,6 +234,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--ss-space-4);
+  /* Sous le bento (pleine largeur) : colonne de lecture confortable, centrée. */
+  max-width: 48rem;
+  margin: var(--ss-space-8) auto 0;
 }
 
 /* ---------- Témoignage ---------- */

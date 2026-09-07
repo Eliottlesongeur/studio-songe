@@ -25,14 +25,14 @@ const socialIcons: Record<string, ReactNode> = {
  * le layout. Données issues de `content/site.ts`. Server Component.
  */
 export function Footer() {
-  const navLinks = [...site.nav, { label: "Contact", href: "/#contact" }];
+  const navLinks = site.nav;
   const annee = new Date().getFullYear();
 
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.top}>
-          <Logo href="/" variant="secondaire" size={40} className={styles.logo} />
+          <Logo href="/" variant="secondaire" size={50} className={styles.logo} />
 
           <nav className={styles.nav} aria-label="Navigation pied de page">
             <ul className={styles.navList}>
@@ -47,6 +47,14 @@ export function Footer() {
           </nav>
 
           <div className={styles.socials}>
+            {site.contact.telephone && (
+              <a
+                href={`tel:${site.contact.telephone.replace(/\s+/g, "")}`}
+                className={styles.phone}
+              >
+                {site.contact.telephone}
+              </a>
+            )}
             {site.reseaux.map((reseau) => (
               <a
                 key={reseau.href}

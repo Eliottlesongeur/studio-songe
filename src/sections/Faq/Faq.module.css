@@ -4,11 +4,13 @@
    Breakpoint DS : md = 768px.
    ============================================================= */
 
-/* Resserre l'espace avec la section À propos qui précède : padding-haut
-   réduit (la face basse garde le rythme lg). `.section[id]` = spécificité
-   0-2-0 pour battre `.spacing-lg` (0-1-0), non réductible par le minifieur. */
+/* Resserre l'espace avec les sections voisines : padding-haut réduit
+   (jonction avec À propos) et padding-bas réduit (jonction avec ContactCTA).
+   `.section[id]` = spécificité 0-2-0 pour battre `.spacing-lg` (0-1-0),
+   non réductible par le minifieur. */
 .section[id] {
   padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 /* Colonne de lecture resserrée (Relume : container max-w-lg). */

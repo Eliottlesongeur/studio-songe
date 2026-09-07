@@ -30,7 +30,7 @@ export function Approche() {
               <span className={styles.ligne}>{titreLight}</span>
               <span className={`${styles.ligne} ${styles.fort}`}>{titreBold}</span>
             </Heading>
-            <Text variant="body-lg" tone="muted" className={styles.description}>
+            <Text variant="body-lg" weight="regular" tone="muted" className={styles.description}>
               {description}
             </Text>
             {cta && (

@@ -23,7 +23,7 @@ export function Faq() {
             <Heading as="h2" variant="section" align="center" className={styles.titre}>
               {heading}
             </Heading>
-            <Text variant="body-lg" tone="muted" align="center" className={styles.description}>
+            <Text variant="body-lg" weight="regular" tone="muted" align="center" className={styles.description}>
               {description}
             </Text>
           </div>

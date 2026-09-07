@@ -1,10 +1,19 @@
 import { Section } from "@/components/Section/Section";
 import { Heading } from "@/components/Heading/Heading";
 import { Text } from "@/components/Text/Text";
+import { Button } from "@/components/Button/Button";
 import { ContactButton } from "@/components/ContactModal/ContactButton";
 import { Motif } from "@/components/Motif/Motif";
 import { home } from "@/content/home";
 import styles from "./ContactCta.module.css";
+
+export interface ContactCtaProps {
+  /**
+   * Ajoute un bouton secondaire « Revenir à la page d'accueil » à gauche du
+   * CTA principal. Utilisé sur les pages cas clients (pas sur la landing).
+   */
+  homeLink?: boolean;
+}
 
 /**
  * ContactCta — appel à l'action finale, sans fond plein. Le motif signature
@@ -14,11 +23,15 @@ import styles from "./ContactCta.module.css";
  * sa taille (`clamp`) et son placement → responsive, sans déformation.
  * Ancre `#contact` (cible du CTA de la navbar).
  */
-export function ContactCta() {
+export function ContactCta({ homeLink = false }: ContactCtaProps = {}) {
   const { id, heading, description, boutons } = home.contactCta;
 
   return (
-    <Section id={id} spacing="lg" className={styles.section}>
+    <Section
+      id={id}
+      spacing="lg"
+      className={`${styles.section} ${homeLink ? styles.sectionWide : ""}`}
+    >
       {/* Motif paysage (≥ 768px) — CSS masque l'un ou l'autre selon la largeur. */}
       <Motif
         variant="signature"
@@ -39,12 +52,17 @@ export function ContactCta() {
           <Heading as="h2" variant="hero" align="center" className={styles.titre}>
             {heading}
           </Heading>
-          <Text variant="body-lg" tone="muted" align="center">
+          <Text variant="body-lg" weight="regular" tone="muted" align="center">
             {description}
           </Text>
         </div>
-        {boutons.length > 0 && (
-          <div className={styles.actions}>
+        {(boutons.length > 0 || homeLink) && (
+          <div className={`${styles.actions} ${homeLink ? styles.actionsPair : ""}`}>
+            {homeLink && (
+              <Button variant="secondary" href="/#realisations">
+                Toutes les réalisations
+              </Button>
+            )}
             {boutons.map((bouton) => (
               <ContactButton key={bouton.label} variant="primary">
                 {bouton.label}

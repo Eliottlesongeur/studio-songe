@@ -37,7 +37,7 @@ export function Navbar({ sticky = true }: NavbarProps) {
   return (
     <header className={classes}>
       <div className={styles.inner}>
-        <Logo href="/" variant="secondaire" size={36} className={styles.logo} />
+        <Logo href="/" variant="secondaire" size={45} className={styles.logo} />
 
         {/* Navigation bureau (≥ lg) */}
         <nav className={styles.desktop} aria-label="Navigation principale">

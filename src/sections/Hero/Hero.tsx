@@ -63,7 +63,7 @@ export function Hero() {
             <span className={styles.ligne}>{titreLight}</span>
             <span className={`${styles.ligne} ${styles.fort}`}>{titreBold}</span>
           </Heading>
-          <Text variant="body-lg" tone="muted" align="center" className={styles.description}>
+          <Text variant="body-lg" weight="regular" tone="muted" align="center" className={styles.description}>
             {description}
           </Text>
           <Stack direction="row" gap="4" justify="center" wrap className={styles.actions}>
