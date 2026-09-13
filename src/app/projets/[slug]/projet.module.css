@@ -138,6 +138,12 @@
   aspect-ratio: 3 / 4;
 }
 
+/* Grande case paysage : ratio verrouillé sur celui de la photo recadrée
+   (fit parfait, sans recadrage). Placé après `.bentoCell .media` pour gagner. */
+.bentoWide .media {
+  aspect-ratio: 1600 / 549;
+}
+
 /* Bureau (≥ 768px) : grille bento — grand paysage en haut-gauche, portrait
    à droite sur 2 rangées, 2 paysages en bas-gauche. */
 @media (min-width: 768px) {

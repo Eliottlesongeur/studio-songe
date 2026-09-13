@@ -10,6 +10,9 @@ export interface ProjetImage {
   alt: string;
   largeur?: number;
   hauteur?: number;
+  /** Ajustement dans son cadre : `cover` (défaut, remplit en recadrant) ou
+   *  `contain` (image entière visible, sans recadrage — ex. un plan dessiné). */
+  fit?: "cover" | "contain";
 }
 
 /** Bloc de récit d'un cas client (titre + texte + image optionnelle). */
@@ -77,7 +80,7 @@ export const projets: Projet[] = [
     ],
     temoignage: {
       citation:
-        "Studio Songe a su préserver le charme de notre maison. L'accompagnement a toujours été à l'écoute de nos envies. Nous profitions pleinement de notre véranda qui semble avoir toujours fait partie de la maison. Le projet correspond totalement à ce que nous désirions.",
+        "Studio Songe a su préserver le charme de notre maison. L'accompagnement a toujours été à l'écoute de nos envies. Nous profitons pleinement de notre véranda qui semble avoir toujours fait partie de la maison. Le projet correspond totalement à ce que nous désirions.",
       auteur: "Sophie.M",
       role: "Propriétaire",
     },
@@ -136,7 +139,7 @@ export const projets: Projet[] = [
     },
     galerie: [
       {
-        src: "/projets/realisation-coulommiers/realisation-renovation-maison-coulommiers-salon.jpg",
+        src: "/projets/realisation-coulommiers/salon-paysage-coulommiers.jpg",
         alt: "Salon rénové et aménagé d'une maison à Coulommiers par Studio Songe",
       },
       {
@@ -238,16 +241,16 @@ export const projets: Projet[] = [
         alt: "Espace de travail aménagé dans l'ancienne verrière par Studio Songe",
       },
       {
-        src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-bureaux.jpg",
-        alt: "Ancienne verrière réhabilitée en bureaux par Studio Songe",
+        src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-verriere-1.jpg",
+        alt: "Plan dessiné de la verrière réhabilitée en bureaux par Studio Songe",
       },
       {
         src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-verriere-2.jpg",
         alt: "Détail des finitions de la verrière réhabilitée en bureaux par Studio Songe",
       },
       {
-        src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-verriere-1.jpg",
-        alt: "Mobilier sur mesure de la verrière réhabilitée en bureaux par Studio Songe",
+        src: "/projets/realisation-verriere/realisation-rehabilitation-verriere-bureaux.jpg",
+        alt: "Ancienne verrière réhabilitée en bureaux par Studio Songe",
       },
     ],
     blocs: [

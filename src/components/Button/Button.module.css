@@ -69,6 +69,7 @@
   background: transparent;
   color: var(--ss-color-accent);
   border-color: var(--ss-color-accent);
+  font-weight: var(--ss-font-weight-regular);
 }
 .secondary:hover:not(:disabled) {
   background: var(--ss-color-accent-soft);

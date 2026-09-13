@@ -39,7 +39,14 @@ function Visual({ image, sizes }: { image: ProjetImage; sizes: string }) {
   return (
     <div className={styles.media}>
       {image.src ? (
-        <Image src={image.src} alt={image.alt} fill sizes={sizes} className={styles.photo} />
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={sizes}
+          className={styles.photo}
+          style={image.fit ? { objectFit: image.fit } : undefined}
+        />
       ) : (
         <div className={styles.placeholder} role="img" aria-label={image.alt} />
       )}
