@@ -5,6 +5,7 @@ import { Footer } from "@/sections/Footer/Footer";
 import { ContactModalProvider } from "@/components/ContactModal/ContactModalProvider";
 import { PageThread } from "@/components/PageThread/PageThread";
 import pageThread from "@/components/PageThread/PageThread.module.css";
+import { CookieConsent } from "@/components/CookieConsent/CookieConsent";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
             <Footer />
           </div>
+          <CookieConsent />
         </ContactModalProvider>
       </body>
     </html>

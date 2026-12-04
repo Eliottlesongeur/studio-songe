@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo/Logo";
 import { Link } from "@/components/Link/Link";
 import { Text } from "@/components/Text/Text";
+import { ManageCookies } from "@/components/CookieConsent/ManageCookies";
 import { site } from "@/content/site";
 import styles from "./Footer.module.css";
 
@@ -87,6 +88,9 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <ManageCookies />
+            </li>
           </ul>
         </div>
       </div>

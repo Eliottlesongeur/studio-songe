@@ -47,7 +47,7 @@ export const legal = {
      *         bannière de consentement (recommandé pour un site vitrine).
      * false = Google Analytics (ou équivalent) → bannière de consentement requise.
      */
-    analyticsCookieless: true,
+    analyticsCookieless: false,
   },
 
   /** Date de dernière mise à jour affichée sur les pages. */
